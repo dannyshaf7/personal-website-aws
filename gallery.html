@@ -8,8 +8,8 @@
         <meta name="author" content="Daniel Shafer">
         <link rel="stylesheet" href="css/styles.css">
         <link rel="icon" href="favicon.ico" type="image/x-icon">
-        <script src=""script.js" defer></script> <!-- defer to load after html -->
-        <link href=""https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+        <script src="gallery.js" defer></script> <!-- defer to load after html -->
+        <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
         <title>dbshafer - Gallery</title>
         <style>
             /* Add basic styling for navigation menu */
@@ -27,6 +27,80 @@
             nav a:hover {
                 text-decoration: underline; /* Adds underline when hovering over links */
             }
+            main {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 0 12px;
+            }
+            .gallery {
+                column-count: 3;
+                column-width: 300px;
+                column-gap: 12px;
+            }
+            .gallery figure {
+                break-inside: avoid;
+                margin: 0 0 12px;
+            }
+            .gallery img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            .gallery figcaption {
+                font-size: 0.9rem;
+                color: #666;
+                padding-top: 4px;
+            }
+            .lightbox {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.95);
+                display: none;
+                z-index: 10;
+            }
+            .lightbox.open {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+            .lightbox img {
+                max-width: 90vw;
+                max-height: 85vh;
+                object-fit: contain;
+            }
+            .lightbox .caption {
+                color: #ccc;
+                font-size: 1.2rem;
+                margin-top: 10px;
+            }
+            .lightbox button {
+                position: absolute;
+                background: none;
+                border: none;
+                color: #ccc;
+                font-size: 2.5rem;
+                cursor: pointer;
+                padding: 8px 14px;
+            }
+            .lightbox button:hover {
+                color: #fff; /*brighten on hover*/
+            }
+
+            .lightbox .close {
+                top: 10px;
+                right: 10px;
+            }
+            .lightbox .prev {
+                left: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            .lightbox .next {
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
         </style>
     </head>
     <body>
@@ -39,8 +113,58 @@
             <a href="socials.html">Socials</a>
         </nav>
 
-        <h1>Hello! and welcome to the Gallery</h1>
-        <!-- Adds an image to the page, style attribute for scaling -->
-        <img src="images/w1Ld_Hun7.jpg" alt="Dogs of the Wild Hunt" style="max-width: 50%; height: auto;">
+        <main>
+            <h1>Hello! and welcome to the Gallery</h1>
+            <!-- Adds images to the page -->
+            <div class="gallery">
+                <figure>
+                    <img src="images/gallery/Dancers-In-Line.jpg" alt="Black and white photo of a sculpture--dancers in a kick line" loading="lazy"> 
+                    <figcaption>Dancers In Line</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Glacier.jpg" alt="A snowy glacier in Mount Rainier National Park" loading="lazy">
+                    <figcaption>Glacier</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Japanese-Anemone.jpg" alt="A Japanese Anemone--a white petaled flower with bright yellow center" loading="lazy">
+                    <figcaption>Japanese Anemone</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Lake-Reflection.jpg" alt="Early morning fog on Lower Lena Lake in Olympic National Forest" loading="lazy">
+                    <figcaption>Lake Reflection</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Louisiana-Canna.jpg" alt="Louisiana Canna--a peach petaled flower" loading="lazy">
+                    <figcaption>Louisiana Canna</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Pigeon.jpg" alt="Black and white photo of a pigeon walking in Downtown Seattle" loading="lazy">
+                    <figcaption>Pigeon</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Pubic-Triangle.jpg" alt="Sunset in the Pubic Triangle in Edinburgh Scotland at the famous Burke &amp; Hare strip club" loading="lazy">
+                    <figcaption>Pubic Triangle</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Public-Market.jpg" alt="Black and white photo of Pike Place Farmers Market clock" loading="lazy">
+                    <figcaption>Public Market</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Skyline-Atlanta.jpg" alt="Atlanta skyline from the south through a line of rising green plants" loading="lazy">
+                    <figcaption>Skyline Atlanta</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/gallery/Whitechapel-Train.jpg" alt="Whitechapel London train station sign in front of a gray bench and blur of the passing train" loading="lazy">
+                    <figcaption>Whitechapel Train</figcaption>
+                </figure>
+            </div>
+        </main>
+        <div class="lightbox" id="lightbox">
+            <button class="close" aria-label="Close">&times;</button>
+            <button class="prev" aria-label="Previous photo">&#8249;</button>
+            <button class="next" aria-label="Next photo">&#8250;</button>
+            <img src="" alt="">
+            <p class="caption"></p>
+        </div>"    
     </body>
 </html>
