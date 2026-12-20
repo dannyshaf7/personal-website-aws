@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <meta name="description" content="simple personal static webpage">
+        <meta name="keywords" content="HTML, CSS, JavaScript, web development">
+        <meta name="author" content="Daniel Shafer">
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <script src="listening-room.js" defer></script> <!-- defer to load after html -->
+        <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+        <title>dbshafer - Listening Room</title>
+        <style>
+            /* Add basic styling for navigation menu */
+            nav {
+                background-color: #f4f4f4; /* Light gray background for the menu */
+                /* Padding attribute adds space inside element, between content border (if any) */
+                padding: 10px;
+                border-bottom: 2px solid #ccc;
+            }
+            nav a {
+                margin: 0 15px; /* Spacing between links */
+                text-decoration: none; /* Removes underline from links */
+                color: #007BFF; /* A nice blue color for links */
+            }
+            nav a:hover {
+                text-decoration: underline; /* Adds underline when hovering over links */
+            }
+            main {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 0 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation menu -->
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="learn.html">Learn</a>
+            <a href="socials.html">Socials</a>
+        </nav>
+        <main>
+            <h1>Listening Room</h1>
+            <figure>
+                <figcaption>House of Cards</figcaption>
+                <audio controls preload="metadata" src="https://dbshafer-media.s3.us-east-2.amazonaws.com/audio/the-ever-guest/house-of-cards.mp3">
+                Your browser does not support audio playback.
+            </audio>
+            </figure>
+
+            <figure>
+                <figcaption>Blunderbuss</figcaption>
+                <audio controls preload="metadata" src="https://dbshafer-media.s3.us-east-2.amazonaws.com/audio/the-ever-guest/blunderbuss.mp3">
+                Your browser does not support audio playback.
+            </audio>
+            </figure>
+            
+        </main>
+    </body>
+</html> 
