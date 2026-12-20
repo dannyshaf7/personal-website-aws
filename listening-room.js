@@ -12,39 +12,59 @@ const songs = [
     { title: "Criterion", file: "criterion.mp3" },
     { title: "Blunderbuss", file: "blunderbuss.mp3" },
     { title: "Drawing Lines", file: "drawing-lines.mp3" }
-]
+];
 
-// 2. Setup players and tracklist
+// 2. find page elements to control
+const audio = document.getElementById("audio");
+const nowPlaying = document.querySelector(".now-playing");
 const tracklist = document.getElementById("tracklist");
 
-songs.forEach(function(song) {
-    // 1. create a figure, a figcaption and an audio element
-    const figure = document.createElement("figure");
-    const figcaption = document.createElement("figcaption");
-    const audio = document.createElement("audio");
-    // 2. set the caption's text to the song title
-    figcaption.textContent = song.title;
-    // 3. set the audio's controls, preload and src
-    audio.controls = true;
-    audio.preload = "metadata";
-    audio.src = AUDIO_BASE + song.file;
-    // 4. put the caption and audio inside the figure
-    figure.append(figcaption, audio)
-    // 5. put the figure inside the tracklist
-    tracklist.append(figure);
+// 3. playTrack function to play a song
+// which song is loaded: -1 means none yet
+let currentIndex = -1;
+
+function playTrack(index) {
+    currentIndex = index;
+    // a. set audio.src to full URL for songs[index]
+    audio.src = AUDIO_BASE + songs[index].file;
+    // b. set nowPlaying's text to songs[index].title
+    nowPlaying.textContent = songs[index].title;
+    audio.play();
+    // c. find all the track buttons
+    const buttons = tracklist.querySelectorAll("button");
+    // d. remove current from every button
+    buttons.forEach(function (button) {
+        button.classList.remove("current");
+    })
+    // e. add current to this button
+    buttons[index].classList.add("current");
+}
+
+// 4. Clickable track list
+songs.forEach(function (song, index) {
+    // a. create an li and a button
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    // b. set button text and song.title
+    button.textContent = song.title;
+
+    // c. Customize click behavior
+    // click = play or pause if same song is clicked
+    button.addEventListener("click", function() {
+        if (index === currentIndex) {
+            // same song: if paused, resume song; otherwise pause song
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        } else {
+            playTrack(index);
+        }
+    });
+    // d. put button inside the li
+    li.append(button);
+    // e. put the li inside the tracklist
+    tracklist.append(li);
 });
 
-// 3. Play only one song at a time
-const players = document.querySelectorAll("audio");
-console.log("players found:", players.length);
-const others = Array.from(players);
-
-players.forEach(function (player) {
-    player.addEventListener("play", function () {
-        others.forEach(function (other) {
-            if (other !== player) {
-                other.pause();
-            }
-        });
-    });
-})

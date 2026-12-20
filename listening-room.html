@@ -32,6 +32,9 @@
                 margin: 0 auto;
                 padding: 0 0 12px;
             }
+            #tracklist button.current {
+                font-weight: bold;
+            }
         </style>
     </head>
     <body>
@@ -45,7 +48,12 @@
         </nav>
         <main>
             <h1>Listening Room</h1>
-            <div id="tracklist"></div>            
+            <section class="player">
+                <p class="now-playing">Choose a song</p>
+                <audio id="audio" preload="metadata"></audio>
+            </section>
+
+            <ol id="tracklist"></ol>
         </main>
     </body>
 </html> 
