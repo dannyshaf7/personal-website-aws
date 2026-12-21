@@ -19,6 +19,9 @@ const audio = document.getElementById("audio");
 const nowPlaying = document.querySelector(".now-playing");
 const tracklist = document.getElementById("tracklist");
 const record = document.querySelector(".record");
+const prevButton = document.querySelector(".prev");
+const playPauseButton = document.querySelector(".play-pause");
+const nextButton = document.querySelector(".next");
 
 // 3. playTrack function to play a song
 // which song is loaded: -1 means none yet
@@ -41,6 +44,41 @@ function playTrack(index) {
     buttons[index].classList.add("current");
 }
 
+function playNext() {
+    // if on the last song, go to the first; otherwise go up by one
+    let newIndex;
+    if (currentIndex >= songs.length - 1) {
+        newIndex = 0;
+    } else {
+        newIndex = currentIndex + 1;
+    }
+    playTrack(newIndex);
+}
+
+function playPrev() {
+    // if on no song or the first song, go to the last; otherwise go down by one
+    let newIndex;
+    if (currentIndex <= 0) {
+        newIndex = songs.length - 1;
+    } else {
+        newIndex = currentIndex - 1;
+    }
+    playTrack(newIndex);
+}
+
+function togglePlay() {
+    // nothing chosen: start first song
+    // a song is paused: resume it
+    // a song is playing: pause it
+    if (currentIndex === -1) {
+        playTrack(0);
+    } else if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+}
+
 // 4. Clickable track list
 songs.forEach(function (song, index) {
     // a. create an li and a button
@@ -52,12 +90,7 @@ songs.forEach(function (song, index) {
     // click = play or pause if same song is clicked
     button.addEventListener("click", function() {
         if (index === currentIndex) {
-            // same song: if paused, resume song; otherwise pause song
-            if (audio.paused) {
-                audio.play();
-            } else {
-                audio.pause();
-            }
+            togglePlay();
         } else {
             playTrack(index);
         }
@@ -73,8 +106,23 @@ songs.forEach(function (song, index) {
 audio.addEventListener("play", function() {
     // add the "playing" class to record
     record.classList.add("playing");
+    playPauseButton.textContent = "⏸";
+    playPauseButton.setAttribute("aria-label", "Pause");
 });
 audio.addEventListener("pause", function() {
     // remove the "playing" class from record
     record.classList.remove("playing");
+    playPauseButton.textContent = "▶";
+    playPauseButton.setAttribute("aria-label", "Play");
+});
+
+// 6. Player controls
+playPauseButton.addEventListener("click", function() {
+    togglePlay();
+});
+prevButton.addEventListener("click", function() {
+    playPrev();
+});
+nextButton.addEventListener("click", function() {
+    playNext();
 });
