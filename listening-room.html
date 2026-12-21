@@ -32,6 +32,51 @@
                 margin: 0 auto;
                 padding: 0 0 12px;
             }
+            .record {
+                width: 340px;
+                aspect-ratio: 1; /* height always equals width (square) */
+                border-radius: 50%; /* round corners by half element size (circle) */
+                /* record grooves - radial gradient spreads circles from the center */
+                background: repeating-radial-gradient(
+                    circle,
+                    #111 0px 3px,
+                    #333 3px 4px
+                );
+                /* flexbox centering puts the label in the middle */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 16px 0;
+                animation: spin 1.8s linear infinite;
+                animation-play-state: paused;
+            }
+            .record .label {
+                /* label in center and 40% of record size */
+                width: 40%;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: #c8553d;
+                background-image: url("images/the-ever-guest-album-cover.jpg");
+                background-size: cover;
+                background-position: center;
+                /* label also needs to center the hole inside it */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            /* .record .hole {
+                width: 10%;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: white;
+            } */
+            .record.playing {
+                animation-play-state: running;
+            }
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
             #tracklist button.current {
                 font-weight: bold;
             }
@@ -49,6 +94,11 @@
         <main>
             <h1>Listening Room</h1>
             <section class="player">
+                <div class="record">
+                    <div class="label">
+                        <div class="hole"></div>
+                    </div>
+                </div>
                 <p class="now-playing">Choose a song</p>
                 <audio id="audio" preload="metadata"></audio>
             </section>

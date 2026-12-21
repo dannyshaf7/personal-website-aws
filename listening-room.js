@@ -5,7 +5,7 @@ const songs = [
     { title: "Ivory Rose", file: "ivory-rose.mp3" },
     { title: "Whisky Surrender", file: "whisky-surrender.mp3" },
     { title: "I Wait", file: "i-wait.mp3" },
-    { title: "Sunrise & Sleep", file: "sunrise-and-sleep.mp3"},
+    { title: "Sunrise & Sleep", file: "sunrise-and-sleep.mp3" },
     { title: "Past Thin", file: "past-thin.mp3" },
     { title: "Daylight", file: "daylight.mp3" },
     { title: "About A Storm", file: "about-a-storm.mp3" },
@@ -18,6 +18,7 @@ const songs = [
 const audio = document.getElementById("audio");
 const nowPlaying = document.querySelector(".now-playing");
 const tracklist = document.getElementById("tracklist");
+const record = document.querySelector(".record");
 
 // 3. playTrack function to play a song
 // which song is loaded: -1 means none yet
@@ -35,7 +36,7 @@ function playTrack(index) {
     // d. remove current from every button
     buttons.forEach(function (button) {
         button.classList.remove("current");
-    })
+    });
     // e. add current to this button
     buttons[index].classList.add("current");
 }
@@ -45,9 +46,8 @@ songs.forEach(function (song, index) {
     // a. create an li and a button
     const li = document.createElement("li");
     const button = document.createElement("button");
-    // b. set button text and song.title
+    // b. set button text to song.title
     button.textContent = song.title;
-
     // c. Customize click behavior
     // click = play or pause if same song is clicked
     button.addEventListener("click", function() {
@@ -68,3 +68,13 @@ songs.forEach(function (song, index) {
     tracklist.append(li);
 });
 
+// 5. Spin record while music plays
+// pause when it stops
+audio.addEventListener("play", function() {
+    // add the "playing" class to record
+    record.classList.add("playing");
+});
+audio.addEventListener("pause", function() {
+    // remove the "playing" class from record
+    record.classList.remove("playing");
+});
