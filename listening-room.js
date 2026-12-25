@@ -16,6 +16,8 @@ const songs = [
 
 // 2. find page elements to control
 const audio = document.getElementById("audio");
+const currentTimeEl = document.querySelector(".current-time");
+const durationEl = document.querySelector(".duration");
 const nowPlaying = document.querySelector(".now-playing");
 const tracklist = document.getElementById("tracklist");
 const record = document.querySelector(".record");
@@ -27,11 +29,22 @@ const nextButton = document.querySelector(".next");
 // which song is loaded: -1 means none yet
 let currentIndex = -1;
 
+function formatTime(seconds) {
+    // before a song is loaded, audio.duration is NaN
+    if (isNaN(seconds)) return "0:00";
+    // 1. whole minutes
+    const m = Math.floor(seconds / 60);
+    // 2. leftover whole seconds
+    const s = Math.floor(seconds % 60);
+    // 3. return as m:ss
+    return m + ":" + String(s).padStart(2, "0");
+}
+
 function playTrack(index) {
     currentIndex = index;
     // a. set audio.src to full URL for songs[index]
     audio.src = AUDIO_BASE + songs[index].file;
-    // b. set nowPlaying's text to songs[index].title
+    // b. set nowPlaying's text to songs[index].tifortle
     nowPlaying.textContent = songs[index].title;
     audio.play();
     // c. find all the track buttons
@@ -114,6 +127,12 @@ audio.addEventListener("pause", function() {
     record.classList.remove("playing");
     playPauseButton.textContent = "▶";
     playPauseButton.setAttribute("aria-label", "Play");
+});
+audio.addEventListener("loadedmetadata", function() {
+    durationEl.textContent = formatTime(audio.duration);
+});
+audio.addEventListener("timeupdate", function() {
+    currentTimeEl.textContent = formatTime(audio.currentTime);
 });
 
 // 6. Player controls
